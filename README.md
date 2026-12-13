@@ -20,9 +20,12 @@ fee) decides the score: gross PnL was near zero while fees ate
 buy, one 0.01 SOL add into a winner only, 0.02 SOL max per coin)
 and the entry gate is strict: a move already +8-16% over the tape
 window, price at >=97% of the window high, second-half net inflow
-at least 3x the first half, >=2 SOL net inflow from >=10 distinct
+at least 3x the first half, >=4 SOL net inflow from >=10 distinct
 buyers, no buyer above 40% of buy SOL, sells <=30% of buy SOL,
->=3 SOL real reserves, fresh tape. Winners bank at +20%, losers
+>=3 SOL real reserves, fresh tape. A 12-variant sweep on this
+bounty's dev window set that 4 SOL floor: 2 SOL gave -0.018 SOL
+dev net PnL over 61 round trips, 4 SOL gave -0.0098 over 35, and
+5 SOL overshot. Winners bank at +20%, losers
 cut at -8%, a trailing stop armed at +8% captures runners. One
 shot per mint. A pacing probe is a guardrail backstop only: it
 fires solely if fewer than 20 distinct coins have traded late in

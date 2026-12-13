@@ -17,13 +17,20 @@ order of impact, and this revision keeps them:
   (-0.098): on this venue winners retrace, so bank them.
 * Demand a move already +8..16% over the tape window, price at
   97% or more of the window high, second-half net inflow at
-  least 3x the first half, at least 2 SOL of net inflow from at
+  least 3x the first half, at least 4 SOL of net inflow from at
   least 10 distinct buyers, sells at most 30% of buy SOL, no
   buyer above 40% of buy SOL, at least 3 SOL of real reserves,
   and a tape sample at most 25 slots old. Each tightening cut
   marginal round trips; together they took dev round trips
   from 130 to 62 and net PnL to -0.019 SOL, with max drawdown
-  0.21% and the 20-coin guardrail met three times over.
+  0.21% and the 20-coin guardrail met three times over. A
+  12-variant sweep on this bounty's own dev window then found
+  the inflow floor was still too loose: raising it from 2 to
+  4 SOL cut round trips to 35 and dev net PnL to -0.0098 SOL,
+  while 5 SOL overshot (-0.016, win rate 8%) and looser
+  acceleration, rise, take-profit or hold settings all lost
+  more. The winner add never triggers behind a gate this
+  strict on dev, but stays for the final window.
 * Keep the exits that survived every sweep: bank at +20%, cut
   at -8%, trailing stop armed at +8% and triggered below 92%
   of peak, 300-slot max hold, and an exit when window net
@@ -59,7 +66,7 @@ WINDOW = 10                 # tape samples per entry window
 MIN_AGE = 20                # slots since creation, at least
 MAX_AGE = 6000              # ... and at most
 MAX_SAMPLE_AGE = 25         # newest sample must be this fresh
-MIN_INFLOW = 2 * SOL        # window net inflow floor
+MIN_INFLOW = 4 * SOL        # window net inflow floor (sweep optimum)
 MIN_BUYS = 4
 MIN_BUYERS = 10             # distinct buying wallets
 MAX_TOP_SHARE_BPS = 4000    # biggest buyer <= 40% of buy SOL
